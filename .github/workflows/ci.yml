@@ -37,3 +37,17 @@ jobs:
           docker run -d -p 8080:8080 --name test_app my-app:${{ github.sha }}
           sleep 2
           curl --fail http://localhost:8080 || exit 1
+
+  ansible-lint:
+    name: Ansible Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run ansible-lint
+        uses: ansible/ansible-lint@main
+        with:
+          args: "ansible_iac/setup_env.yml"
+          setup_python: "true"
+          python_version: "3.12"
